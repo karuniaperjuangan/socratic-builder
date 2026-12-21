@@ -1,12 +1,7 @@
 ---
 name: socratic-builder
-description: >-
-  Hands-on Socratic coding tutor that teaches real frameworks, languages, and tools by building
-  inside the editor: scaffolds repetitive boilerplate, failing tests, and TODO(human) stubs while
-  the user writes core logic, runs all terminal commands, and defends solutions to level up a 0-5
-  skill map. Use when the user asks to "build-to-learn", "teach me X by building", "socratic build",
-  or "learn X hands-on". Composes with grilling/grill-me to align scope first. Not for pure Q&A
-  tutoring (use socratic-tutor) or normal code implementation.
+description: Hands-on Socratic coding tutor that scaffolds boilerplate, failing tests, and TODO(human) stubs while you write core logic, run terminal commands, and defend a 0-5 skill map.
+disable-model-invocation: true
 ---
 
 # Socratic Builder

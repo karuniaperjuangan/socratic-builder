@@ -33,12 +33,9 @@ ln -sfn ~/.agents/skills/socratic-builder ~/.claude/skills/socratic-builder
 
 ## Usage
 
-Trigger phrases:
-- *"build-to-learn: \<project / concept\>"*
-- *"teach me \<topic\> by building"*
-- *"socratic build \<project\>"*
-- *"learn \<framework\> hands-on"*
-- Combine with `/grill-me` to lock down scope first: `/grill-me socratic build a FastAPI background job queue`
+Invoke explicitly (model auto-invocation is disabled via `disable-model-invocation: true`):
+- `/socratic-builder <project / concept>`
+- Combine with `/grill-me` to lock down scope first: `/grill-me /socratic-builder a FastAPI background job queue`
 
 ## In-Session Commands
 
