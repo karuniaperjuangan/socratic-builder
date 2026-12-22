@@ -6,6 +6,7 @@ Instead of lecturing in chat or writing the solution for you, **`socratic-builde
 
 - **Agent owns repetitive boilerplate:** project config, folder layout, glue/wiring, truly failing tests (or observable CLI checks), and contract-only `TODO(human)` stubs.
 - **You own core logic & terminal commands:** you implement every `TODO(human)` stub, run every build/test/CLI command yourself, and debug real output.
+- **0–5 Adaptive Toolbelt & Fading Scaffolding:** scales in-file `TODO(human)` references to your skill level so beginners don't stall on API lookup while advanced checks fade to cold recall (`0–1/5`: deep-linked official doc URLs + parallel-domain toy examples → `2/5`: doc URLs + API names only → `3/5`: contract-only → `4–5/5` / spaced review: cold retrieval).
 - **Low-friction knowledge, high-friction skill:** brief, cited 2–4 sentence micro-explainers *only* for genuinely new, non-derivable APIs, followed by high-friction coding, terminal execution, and defense to build long-term storage strength.
 - **3-step hint ladder:** (1) Socratic nudge → (2) grounded file/line/primary-doc pointer → (3) analogy or pseudocode (revealing code only on `"just tell me"`, followed by a variation check).
 - **Strict mastery gate & retention:** passing tests isn't enough — defend a *"why / edge-case"* question (anti-clue formatted) before leveling up a **0–5 skill map**, backed by alternating verbal and hands-on spaced review.
@@ -15,7 +16,7 @@ Instead of lecturing in chat or writing the solution for you, **`socratic-builde
 ## Files
 
 - [`SKILL.md`](./SKILL.md) — core guardrails, phases, build loop, and mastery rules
-- [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md) — progressive-disclosure schemas and pruning rules for `.socratic-builder.md` and `CHEATSHEET.md` / `cheatsheet.html`
+- [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md) — progressive-disclosure schemas and rules for `.socratic-builder.md`, `CHEATSHEET.md` / `cheatsheet.html`, and the 0–5 Adaptive Toolbelt fading ladder
 
 ## Install
 

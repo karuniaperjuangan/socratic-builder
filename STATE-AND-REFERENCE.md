@@ -1,6 +1,6 @@
 # State & Reference Formats
 
-Disclosed reference for [`SKILL.md`](./SKILL.md). Load when initializing or updating `.socratic-builder.md`, promoting an Earned Glossary term or Learning Record, or exporting a cheat sheet (`"export cheatsheet"` / completion).
+Disclosed reference for [`SKILL.md`](./SKILL.md). Load when initializing or updating `.socratic-builder.md`, scaffolding a `0–2/5` milestone toolbelt, promoting an Earned Glossary term or Learning Record, or exporting a cheat sheet (`"export cheatsheet"` / completion).
 
 ---
 
@@ -40,6 +40,9 @@ subskill B            [██████░░░░]  3/5  <- current focus (M
 ## Learning Records
 - **LR-01 [active]:** <1–2 sentences: proven non-trivial insight, stated prior-knowledge depth, corrected misconception, or mission shift — and why it changes what comes next.>
 - **LR-02 [supersedes LR-01]:** <updated understanding>
+
+## Active Milestone Toolbelt (0–1/5 Only — Pruned After Step C)
+- *(Included only while the active milestone's subskill is at `0/5` or `1/5`; deleted once Step C passes.)*
 ```
 
 ---
@@ -88,3 +91,22 @@ Include concise, scannable sections:
 ### Optional: `cheatsheet.html` (Only When Explicitly Requested)
 When the user explicitly asks for HTML / printable output (e.g., `"export cheatsheet as html"`):
 - Generate one self-contained, printable Tufte-style HTML file (`cheatsheet.html`) with clean typography, crisp code blocks, print CSS (`@media print`), and the exact same 5 sections above—zero external runtime dependencies.
+
+---
+
+## 4. Adaptive Toolbelt & Fading Scaffolding
+
+Eliminate extraneous API-lookup friction (re-asking in chat) while preserving germane coding effort (transfer, assembly, and cold recall) by fading in-file references as the subskill climbs the 0–5 skill map:
+
+| Subskill Level | In-File `TODO(human)` References | Local Primitives Card | Goal |
+|---|---|---|---|
+| **`0–1/5`** *(First encounter)* | Deep-linked verified official doc URLs (exact method/section anchors) + pointer to Active Milestone Toolbelt | **Yes** — 2–4 unfamiliar primitives with 3–5 line **parallel-domain** toy examples | Eliminate blank-page stall; require **transfer** from toy domain to real milestone |
+| **`2/5`** *(Can follow along)* | Deep-linked verified official doc URLs + API names only | **No** | Build real-world official-docs reading muscle |
+| **`3/5`** *(Can do with help)* | Contract-only `TODO(human)` (no URLs or API list; doc pointers wait for Rung 2) | **No** | Independent assembly from memory |
+| **`4–5/5`, Spaced Review, Final Challenge** | **Cold retrieval** — failing test + behavioral spec only, zero URLs or hints | **No** | Prove durable **storage strength** without crutches |
+
+### Rules for In-File Links & Parallel-Domain Cards
+- **Tools, never assembly:** Link exact verified API/method docs right inside the `TODO(human)` comment block so the learner does not bounce back to chat for function names—never include the milestone's formula or step-by-step recipe.
+- **Strict domain separation (`0–1/5` cards):** Every toy example must use an **unrelated domain, variable names, and data shapes** (e.g., masking negative entries in a dummy 2×2 grid for `masked_fill`, never attention or the active project's shapes). Copy-pasting it must not solve the milestone.
+- **Where the `0–1/5` card lives:** In greenfield sandboxes, write it under `## Active Milestone Toolbelt` in `.socratic-builder.md` (linked via `# Ref: .socratic-builder.md#active-milestone-toolbelt` inside `TODO(human)`) and **delete it after Step C passes** so the state file stays lean. In existing codebases (zero tracking files), place the 3–5 line parallel card directly inside the Step A chat handoff instead.
+- **Manual override:** `"scaffold more"` steps down one tier (more references/examples); `"scaffold less"` jumps straight to contract-only (`3/5` tier).

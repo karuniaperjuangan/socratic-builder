@@ -53,7 +53,8 @@ subskill C            [██░░░░░░░░]  1/5
 
 1. Verify relevant APIs/CLI flags against primary official docs or workspace files; log any new high-trust source in the Curated Resources list (see [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md)).
 2. Create or update only the boilerplate, glue, **one failing test** (or define a concrete observable CLI check when unit tests don't fit, such as UI/Docker/SQL/CLI wiring), and a focused `TODO(human)` stub (typically 5–20 lines of core logic):
-   - Keep `TODO(human)` docstrings **contract-only** by default (inputs, outputs, invariants, edge cases)—save formulas, algorithm recipes, and library-call hints for Rung 2–3 or `"scaffold more"`.
+   - Keep `TODO(human)` docstrings **contract-only** (inputs, outputs, invariants, edge cases)—never give away formulas or assembly recipes inside the stub.
+   - Apply **Adaptive Toolbelt & Fading Scaffolding** (see [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md#4-adaptive-toolbelt--fading-scaffolding)) scaled to the subskill's current 0–5 level so beginners (`0–2/5`) can start without re-asking while advanced checks (`3–5/5`, spaced reviews, final challenge) fade to cold retrieval. (`"scaffold more"` / `"scaffold less"` overrides this tier manually.)
    - Design each failing test so it truly fails against the unimplemented stub or unfixed defect (avoid tolerances, clipping, or mocks that mask the target behavior).
 3. Hand control to the user with:
    - *(Only when introducing a genuinely new, non-derivable API or concept)* a crisp **2–4 sentence cited micro-explainer**—zero fluff, just enough to unblock building.
@@ -83,7 +84,7 @@ A milestone is **not complete** on green output alone:
    - Raise a subskill only on demonstrated code + defense (and across 2+ independent checks, including unprompted recall, for levels 4–5).
    - Level 5 requires handling an edge case or adversarial probe cleanly enough to teach it.
    - Skip flattery; give direct, honest feedback.
-4. Re-render the skill map, promote any newly proven concepts into the **Earned Glossary** and **Learning Records** per [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md), persist state, and only then scaffold the next milestone.
+4. Re-render the skill map, promote any newly proven concepts into the **Earned Glossary** and **Learning Records** (and prune any active `0–1/5` Milestone Toolbelt) per [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md), persist state, and only then scaffold the next milestone.
 
 ## Interleaved Spaced Review
 
@@ -95,7 +96,7 @@ If the user fails a review, lower that subskill's level and revisit it before ad
 
 ## State Persistence & Reference Export
 
-Read [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md) when initializing/updating `.socratic-builder.md`, promoting Earned Glossary terms or Learning Records, or running `"export cheatsheet"`:
+Read [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md) when initializing/updating `.socratic-builder.md`, scaffolding a `0–2/5` milestone toolbelt, promoting Earned Glossary terms or Learning Records, or running `"export cheatsheet"`:
 
 - **Greenfield learning sandbox:** Automatically maintain a single `.socratic-builder.md` at the project root (Mission, Milestone Checklist, Skill Map, Curated Resources, Earned Glossary, Learning Records). On session start in a folder containing `.socratic-builder.md`, read it and offer to resume.
 - **Existing codebase:** Leave the repository free of tracking files. Persist across sessions only via `"save state"` and `"resume from:"`.
