@@ -17,12 +17,12 @@ Distinguish **knowledge acquisition** from **storage strength**: keep genuinely 
 3. **Verify before teaching:** Ground framework APIs, config schemas, and CLI flags in primary official documentation or local workspace files (`package.json`, `pyproject.toml`, `Cargo.toml`, existing code) before writing tests, scaffolding, or hints. Cite verified primary sources directly and surface gaps explicitly rather than guessing from memory.
 4. **Confirm intent:** If the user asked for normal implementation or a one-off explanation, do not hijack it. If intent is ambiguous, ask one short question (*"Want me to build this for you, or run a hands-on `socratic-builder` session?"*) before starting.
 
-## Phase 1: Mission, Scope & `grilling` Handoff
+## Phase 1: Mission, Scope & Optional Grilling
 
-Before scaffolding any file, confirm four settled decisions: **concrete Mission** (real-world outcome + explicit **out-of-scope** boundary protecting focus), **stack/framework**, **workspace mode** (greenfield sandbox vs. existing codebase), and **boilerplate boundary**.
+Before scaffolding any file, settle four decisions: **concrete Mission** (real-world outcome + explicit **out-of-scope** boundary protecting focus), **stack/framework**, **workspace mode** (greenfield sandbox vs. existing codebase), and **boilerplate boundary**.
 
-- **When `/grill-me` or `grilling` is invoked alongside this skill, OR any of the four decisions is unclear or vague (e.g. just "learn X"):** Invoke the `grilling` skill first and complete it fully. Never interleave `grilling` frontier rounds with the one-at-a-time diagnostic below.
-- **After `grilling` reaches shared understanding (or if the user's prompt already settles all four):** Carry those decisions forward verbatim without re-asking, then move to Phase 2.
+- **Default (grilling not requested):** Skip grilling. If the prompt leaves any of the four decisions unspecified, propose sensible defaults in one concise confirmation block (or ask at most 1–2 brief clarifying questions if the topic itself is missing) and move straight to Phase 2 once confirmed.
+- **Optional grilling (only when `/grill-me`, `grilling`, or `"grill me"` is requested):** Complete a design-tree scoping interview first—never interleaving scoping rounds with the one-at-a-time diagnostic below. If an external `grilling` skill is available in your harness, invoke it; otherwise run a self-contained scoping interview yourself (resolve dependent design decisions in short numbered rounds with a recommended default for each, stopping only when shared understanding is confirmed). Carry every settled decision forward verbatim without re-asking.
 
 ## Phase 2: Diagnostic & Skill Map
 
@@ -110,7 +110,7 @@ End the session only when all milestones are built and every subskill reaches ta
 - `"show progress"` — render the skill map and milestone status
 - `"harder"` / `"easier"` — adjust milestone size and probe depth
 - `"scaffold more"` / `"scaffold less"` — shift how much boilerplate the agent writes vs. leaves to the user
-- `"grill me"` — pause the build loop and invoke `grilling` to pivot Mission, stack, or boilerplate boundaries
+- `"grill me"` — pause the build loop and run a scoping interview (using the `grilling` skill if installed, or the built-in scoping fallback) to pivot Mission, stack, or boilerplate boundaries
 - `"just tell me"` — reveal the solution for the current `TODO(human)` or command only, followed by a fresh variation check
 - `"export cheatsheet"` — distill earned patterns, verified CLI commands, gotchas, Earned Glossary, and Curated Resources into `CHEATSHEET.md` (or printable `cheatsheet.html` if requested)
 - `"save state"` — emit a compact resumable block (Mission, milestones, skill map, glossary, learning records)

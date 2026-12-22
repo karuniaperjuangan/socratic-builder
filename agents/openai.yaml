@@ -1,0 +1,5 @@
+interface:
+  display_name: "Socratic Builder"
+  short_description: "Hands-on Socratic coding tutor with TODO(human) stubs, failing tests, and a 0-5 mastery map"
+policy:
+  allow_implicit_invocation: false
