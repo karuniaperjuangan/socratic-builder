@@ -18,7 +18,7 @@ Keep `.socratic-builder.md` compact and scannable at the project root. Omit this
 - **Out of scope:** <adjacent topics explicitly deferred to protect focus>
 
 ## Milestone Checklist
-- [x] **M1** — <milestone title> (`path/to/file`)
+- [x] **M1** — <milestone title> (`path/to/file`) · [Ref](./reference/m1-slug.html) *(if generated)*
 - [ ] **M2** — <milestone title> *(in progress)*
 
 ## Current Skill Map
@@ -40,9 +40,6 @@ subskill B            [██████░░░░]  3/5  <- current focus (M
 ## Learning Records
 - **LR-01 [active]:** <1–2 sentences: proven non-trivial insight, stated prior-knowledge depth, corrected misconception, or mission shift — and why it changes what comes next.>
 - **LR-02 [supersedes LR-01]:** <updated understanding>
-
-## Active Milestone Toolbelt (0–1/5 Only — Pruned After Step C)
-- *(Included only while the active milestone's subskill is at `0/5` or `1/5`; deleted once Step C passes.)*
 ```
 
 ---
@@ -86,27 +83,32 @@ Include concise, scannable sections:
 2. **Earned Patterns & Gotchas** — high-value code patterns, failure modes, and misconceptions corrected during the build (drawn from Learning Records).
 3. **Verified CLI Commands** — the exact dev, build, test, lint, and framework commands the user ran, with one-line purpose notes.
 4. **Canonical Glossary** — copied and refined from `## Earned Glossary`.
-5. **Primary Sources** — copied from `## Curated Resources` (annotated links).
+5. **Primary Sources & Local Reference Docs** — copied from `## Curated Resources` (annotated links) plus links to any `./reference/mN-<slug>.html` cards generated during the session.
 
-### Optional: `cheatsheet.html` (Only When Explicitly Requested)
+### Optional: `./reference/cheatsheet.html` (Only When Explicitly Requested)
 When the user explicitly asks for HTML / printable output (e.g., `"export cheatsheet as html"`):
-- Generate one self-contained, printable Tufte-style HTML file (`cheatsheet.html`) with clean typography, crisp code blocks, print CSS (`@media print`), and the exact same 5 sections above—zero external runtime dependencies.
+- Generate a printable Tufte-style HTML file (`./reference/cheatsheet.html`, reusing `./reference/style.css` if present or embedding clean CSS) with crisp code blocks, `@media print` rules, anchor links to any `./reference/mN-<slug>.html` cards, and the exact same 5 sections above—zero external runtime dependencies.
 
 ---
 
 ## 4. Adaptive Toolbelt & Fading Scaffolding
 
-Eliminate extraneous API-lookup friction (re-asking in chat) while preserving germane coding effort (transfer, assembly, and cold recall) by fading in-file references as the subskill climbs the 0–5 skill map:
+Eliminate extraneous API-lookup friction (re-asking in chat) while preserving germane coding effort (transfer, assembly, and cold recall) by fading references as the subskill climbs the 0–5 skill map. Keep learner-facing reference docs **strictly separate** from `.socratic-builder.md` so opening a reference never leaks upcoming milestones, Learning Records, or other subskills' notes.
 
-| Subskill Level | In-File `TODO(human)` References | Local Primitives Card | Goal |
+| Subskill Level | In-File `TODO(human)` Links | Isolated HTML Reference (`./reference/`) | Goal |
 |---|---|---|---|
-| **`0–1/5`** *(First encounter)* | Deep-linked verified official doc URLs (exact method/section anchors) + pointer to Active Milestone Toolbelt | **Yes** — 2–4 unfamiliar primitives with 3–5 line **parallel-domain** toy examples | Eliminate blank-page stall; require **transfer** from toy domain to real milestone |
+| **`0–1/5`** *(First encounter)* | Deep-linked verified official doc URLs + relative link to `./reference/mN-<slug>.html` | **Yes** — isolated Tufte-style HTML card with 2–4 unfamiliar primitives & 3–5 line **parallel-domain** toy examples | Eliminate blank-page stall without leaking state; require **transfer** from toy domain to real milestone |
 | **`2/5`** *(Can follow along)* | Deep-linked verified official doc URLs + API names only | **No** | Build real-world official-docs reading muscle |
 | **`3/5`** *(Can do with help)* | Contract-only `TODO(human)` (no URLs or API list; doc pointers wait for Rung 2) | **No** | Independent assembly from memory |
 | **`4–5/5`, Spaced Review, Final Challenge** | **Cold retrieval** — failing test + behavioral spec only, zero URLs or hints | **No** | Prove durable **storage strength** without crutches |
 
-### Rules for In-File Links & Parallel-Domain Cards
-- **Tools, never assembly:** Link exact verified API/method docs right inside the `TODO(human)` comment block so the learner does not bounce back to chat for function names—never include the milestone's formula or step-by-step recipe.
-- **Strict domain separation (`0–1/5` cards):** Every toy example must use an **unrelated domain, variable names, and data shapes** (e.g., masking negative entries in a dummy 2×2 grid for `masked_fill`, never attention or the active project's shapes). Copy-pasting it must not solve the milestone.
-- **Where the `0–1/5` card lives:** In greenfield sandboxes, write it under `## Active Milestone Toolbelt` in `.socratic-builder.md` (linked via `# Ref: .socratic-builder.md#active-milestone-toolbelt` inside `TODO(human)`) and **delete it after Step C passes** so the state file stays lean. In existing codebases (zero tracking files), place the 3–5 line parallel card directly inside the Step A chat handoff instead.
-- **Manual override:** `"scaffold more"` steps down one tier (more references/examples); `"scaffold less"` jumps straight to contract-only (`3/5` tier).
+### Isolated HTML Reference Format (`0–1/5` Only, Greenfield Sandboxes)
+Serve `0–1/5` reference cards the way printable reference courseware works—clean, self-contained, and strictly scoped to the single active milestone:
+- **Lazy creation & shared stylesheet:** Create `./reference/` and one shared Tufte-style `./reference/style.css` (clean serif/sans typography, generous margins, crisp monospace code blocks, `@media print` styling, zero external dependencies) only when the first `0–1/5` milestone needs a card. Every `./reference/mN-<slug>.html` links `./style.css` so all cards share one consistent visual style.
+- **Strict isolation (zero leakage):** Each `./reference/mN-<slug>.html` contains *only* that milestone's 2–4 unfamiliar primitives, each with: (a) 1-sentence purpose, (b) a 3–5 line **parallel-domain** toy example using an unrelated domain, variable names, and data shapes (copy-pasting it must never solve the milestone), and (c) verified deep-linked external official doc URLs. Never include future milestones, internal Learning Records, or milestone formulas.
+- **Embed links everywhere the learner looks:**
+  1. Inside the `TODO(human)` comment block in code (`# Docs: <verified-url>` and `# Ref: ./reference/mN-<slug>.html`),
+  2. In the Step A handoff message as a clickable link (and remind the user they can open it directly in their browser),
+  3. On that milestone's line in `.socratic-builder.md` and in `CHEATSHEET.md` / `./reference/cheatsheet.html` on export.
+- **Existing codebases (zero repo files):** Never create `./reference/` inside an existing production repo; deliver the 3–5 line parallel-domain primitives card inline in the Step A chat handoff instead, with verified external doc URLs.
+- **Manual override:** `"scaffold more"` steps down one tier (e.g., generates a `./reference/mN-<slug>.html` card even at `2/5`); `"scaffold less"` jumps straight to contract-only (`3/5` tier).

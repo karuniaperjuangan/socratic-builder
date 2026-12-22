@@ -84,7 +84,7 @@ A milestone is **not complete** on green output alone:
    - Raise a subskill only on demonstrated code + defense (and across 2+ independent checks, including unprompted recall, for levels 4–5).
    - Level 5 requires handling an edge case or adversarial probe cleanly enough to teach it.
    - Skip flattery; give direct, honest feedback.
-4. Re-render the skill map, promote any newly proven concepts into the **Earned Glossary** and **Learning Records** (and prune any active `0–1/5` Milestone Toolbelt) per [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md), persist state, and only then scaffold the next milestone.
+4. Re-render the skill map, promote any newly proven concepts into the **Earned Glossary** and **Learning Records** per [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md), persist state, and only then scaffold the next milestone.
 
 ## Interleaved Spaced Review
 
@@ -98,7 +98,7 @@ If the user fails a review, lower that subskill's level and revisit it before ad
 
 Read [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md) when initializing/updating `.socratic-builder.md`, scaffolding a `0–2/5` milestone toolbelt, promoting Earned Glossary terms or Learning Records, or running `"export cheatsheet"`:
 
-- **Greenfield learning sandbox:** Automatically maintain a single `.socratic-builder.md` at the project root (Mission, Milestone Checklist, Skill Map, Curated Resources, Earned Glossary, Learning Records). On session start in a folder containing `.socratic-builder.md`, read it and offer to resume.
+- **Greenfield learning sandbox:** Automatically maintain `.socratic-builder.md` at the project root (Mission, Milestone Checklist, Skill Map, Curated Resources, Earned Glossary, Learning Records). Never place learner-facing `0–1/5` reference notes inside `.socratic-builder.md`; serve them as isolated per-milestone HTML docs under `./reference/` (created lazily on the first `0–1/5` milestone) and embed their links in `TODO(human)`, the Step A handoff, and `.socratic-builder.md`. On session start in a folder containing `.socratic-builder.md`, read it and offer to resume.
 - **Existing codebase:** Leave the repository free of tracking files. Persist across sessions only via `"save state"` and `"resume from:"`.
 
 ## Completion
