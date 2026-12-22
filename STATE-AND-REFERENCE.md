@@ -97,7 +97,7 @@ Eliminate extraneous API-lookup friction (re-asking in chat) while preserving ge
 
 | Subskill Level | In-File `TODO(human)` Links | Isolated HTML Reference (`./reference/`) | Goal |
 |---|---|---|---|
-| **`0–1/5`** *(First encounter)* | Deep-linked verified official doc URLs + relative link to `./reference/mN-<slug>.html` | **Yes** — isolated Tufte-style HTML card with 2–4 unfamiliar primitives & 3–5 line **parallel-domain** toy examples | Eliminate blank-page stall without leaking state; require **transfer** from toy domain to real milestone |
+| **`0–1/5`** *(First encounter)* | Deep-linked verified official doc URLs + clickable `file://` URI to `./reference/mN-<slug>.html` | **Yes** — isolated Tufte-style HTML card with 2–4 unfamiliar primitives & 3–5 line **parallel-domain** toy examples | Eliminate blank-page stall without leaking state; require **transfer** from toy domain to real milestone |
 | **`2/5`** *(Can follow along)* | Deep-linked verified official doc URLs + API names only | **No** | Build real-world official-docs reading muscle |
 | **`3/5`** *(Can do with help)* | Contract-only `TODO(human)` (no URLs or API list; doc pointers wait for Rung 2) | **No** | Independent assembly from memory |
 | **`4–5/5`, Spaced Review, Final Challenge** | **Cold retrieval** — failing test + behavioral spec only, zero URLs or hints | **No** | Prove durable **storage strength** without crutches |
@@ -106,9 +106,9 @@ Eliminate extraneous API-lookup friction (re-asking in chat) while preserving ge
 Serve `0–1/5` reference cards the way printable reference courseware works—clean, self-contained, and strictly scoped to the single active milestone:
 - **Lazy creation & shared stylesheet:** Create `./reference/` and one shared Tufte-style `./reference/style.css` (clean serif/sans typography, generous margins, crisp monospace code blocks, `@media print` styling, zero external dependencies) only when the first `0–1/5` milestone needs a card. Every `./reference/mN-<slug>.html` links `./style.css` so all cards share one consistent visual style.
 - **Strict isolation (zero leakage):** Each `./reference/mN-<slug>.html` contains *only* that milestone's 2–4 unfamiliar primitives, each with: (a) 1-sentence purpose, (b) a 3–5 line **parallel-domain** toy example using an unrelated domain, variable names, and data shapes (copy-pasting it must never solve the milestone), and (c) verified deep-linked external official doc URLs. Never include future milestones, internal Learning Records, or milestone formulas.
-- **Embed links everywhere the learner looks:**
-  1. Inside the `TODO(human)` comment block in code (`# Docs: <verified-url>` and `# Ref: ./reference/mN-<slug>.html`),
-  2. In the Step A handoff message as a clickable link (and remind the user they can open it directly in their browser),
-  3. On that milestone's line in `.socratic-builder.md` and in `CHEATSHEET.md` / `./reference/cheatsheet.html` on export.
+- **Embed clickable links everywhere the learner looks:**
+  1. Inside the `TODO(human)` comment block in code, use an absolute `file://` URI (forward slashes, URL-encoded spaces if any) so `Ctrl+Click` / `Cmd+Click` works reliably in code editors from any nested source folder: `# Docs: <verified-url>` and `# Ref: file:///<abs-project-root>/reference/mN-<slug>.html`.
+  2. In the Step A handoff message, emit a clickable Markdown `file://` link (`[mN-<slug>.html](file:///<abs-project-root>/reference/mN-<slug>.html)`) so the learner can open it in one click.
+  3. On that milestone's line in `.socratic-builder.md` and in `CHEATSHEET.md` (relative `[mN-<slug>.html](./reference/mN-<slug>.html)` at project root), and via `./mN-<slug>.html` inside `./reference/cheatsheet.html`.
 - **Existing codebases (zero repo files):** Never create `./reference/` inside an existing production repo; deliver the 3–5 line parallel-domain primitives card inline in the Step A chat handoff instead, with verified external doc URLs.
 - **Manual override:** `"scaffold more"` steps down one tier (e.g., generates a `./reference/mN-<slug>.html` card even at `2/5`); `"scaffold less"` jumps straight to contract-only (`3/5` tier).
