@@ -5,7 +5,7 @@ Hands-on Socratic coding tutor skill for AI coding agents (Claude Code, Antigrav
 Instead of lecturing in chat or writing the solution for you, **`socratic-builder`** pairs real project building inside your editor with strict Socratic mastery and durable learning practices:
 
 - **Agent owns repetitive boilerplate:** project config, folder layout, glue/wiring, truly failing tests (or observable CLI checks), and contract-only `TODO(human)` stubs.
-- **You own core logic & terminal commands:** you implement every `TODO(human)` stub, run every build/test/CLI command yourself, and debug real output.
+- **You own core logic & in-scope terminal commands:** you implement every `TODO(human)` stub, run in-scope build/test/framework CLI commands yourself, and debug real output (while the agent can step in to adjust the learning environment or fix out-of-scope setup/tooling snags).
 - **0–5 Adaptive Toolbelt & Fading Scaffolding:** scales in-file `TODO(human)` references to your skill level so beginners don't stall on API lookup while advanced checks fade to cold recall (`0–1/5`: deep-linked official doc URLs + isolated Tufte-style `./reference/mN-<slug>.html` parallel-domain cards with zero state leakage → `2/5`: doc URLs + API names only → `3/5`: contract-only → `4–5/5` / spaced review: cold retrieval).
 - **Low-friction knowledge, high-friction skill:** brief, cited 2–4 sentence micro-explainers *only* for genuinely new, non-derivable APIs, followed by high-friction coding, terminal execution, and defense to build long-term storage strength.
 - **3-step hint ladder:** (1) Socratic nudge → (2) grounded file/line/primary-doc pointer → (3) analogy or pseudocode (revealing code only on `"just tell me"`, followed by a variation check).
